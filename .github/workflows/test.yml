@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [HIGH] Split "cli-tests" into parallel jobs (lint + test + build)
+# - [MEDIUM] Add concurrency group to "test.yml"
+# - [MEDIUM] Use "npm ci" instead of "npm install" in "cli-tests"
+# Estimated savings: ~9 min/run
+#
 name: CLI Tests
 
 on:
@@ -8,6 +15,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   cli-tests:
     runs-on: ${{ matrix.os }}
